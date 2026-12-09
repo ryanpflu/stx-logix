@@ -1,0 +1,24 @@
+---
+// One registered photo (src/data/photos.ts), served as AVIF and WebP at four widths with a JPEG
+// fallback, sized by `sizes` so phones download phone-sized files. Width and height are set, so
+// nothing shifts while loading. Lazy by default; pass `eager` only for the one image in a page's
+// first view.
+import { Picture } from 'astro:assets';
+import type { Photo } from '../data/photos';
+interface Props { photo: Photo; sizes?: string; eager?: boolean; alt?: string; class?: string }
+const { photo, sizes = '(max-width: 900px) 100vw, 50vw', eager = false, alt, class: cls } = Astro.props;
+const placeholder = photo.source.kind === 'placeholder';
+---
+<Picture
+  src={photo.src}
+  alt={alt ?? photo.alt}
+  formats={['avif', 'webp']}
+  widths={[480, 800, 1200, 1800].filter((w) => w <= photo.src.width)}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  class={cls}
+  style={photo.pos ? `object-position:${photo.pos}` : undefined}
+  data-placeholder-image={placeholder ? '' : undefined}
+/>

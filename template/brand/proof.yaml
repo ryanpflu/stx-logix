@@ -1,0 +1,28 @@
+# The proof list: the only facts the site may state about the business.
+#
+# Anything a visitor could ask "says who?" about goes here first: years in business, license
+# numbers, credentials, counts ("500+ homes managed"), awards, memberships, review ratings,
+# guarantees, response-time promises, quotes.
+#
+# Rules:
+# - No source, no row. "The owner said so on the discovery call" is a valid source; write it down.
+# - Review ratings and counts go stale: give them a checked date and re-check before launch.
+# - Testimonials only if the client supplies them word for word with permission, and only if the
+#   industry allows them (counseling: see industry.md).
+# - Pages cite the id in an HTML comment next to the sentence: <!-- proof:P-003 -->
+#
+# kind: credential | count | promise | award | rating | quote | fact
+
+- id: P-001
+  kind: credential
+  text: "Licensed [type], [state] license #[number]"
+  source: "[state board lookup URL]"
+  checked: YYYY-MM-DD
+  approved_by: "[client name]"
+
+- id: P-002
+  kind: promise
+  text: "[e.g. We return calls the same business day]"
+  source: "Owner, discovery call YYYY-MM-DD"
+  checked: YYYY-MM-DD
+  approved_by: "[client name]"

@@ -1,0 +1,58 @@
+---
+// Homepage. Example copy only: replace it with "Run write-page for the homepage", which writes
+// from brand/brand-brief.md and runs the critic. Proof ids go in comments beside the sentences
+// they support, e.g. <!-- proof:P-002 -->.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+
+const services = [
+  { title: 'First service', text: 'Who it is for and what changes for them, in one or two sentences.', href: '/services/' },
+  { title: 'Second service', text: 'Who it is for and what changes for them, in one or two sentences.', href: '/services/' },
+  { title: 'Third service', text: 'Who it is for and what changes for them, in one or two sentences.', href: '/services/' },
+];
+
+const faq = [
+  { q: 'How soon can I get an appointment?', a: 'Most new customers are seen within the same week. Call us and we will find the first time that works for you.' },
+  { q: 'What areas do you serve?', a: `We serve ${site.areaServed.join(', ')} and nearby communities.` },
+  { q: 'What should I expect at the first visit?', a: 'The first visit takes about an hour. We listen first, explain what we find in plain words, and give you options before anything happens.' },
+];
+---
+<Base
+  title={`What You Do in ${site.address.city} | ${site.name}`}
+  description={`${site.name} helps people in ${site.address.city} with the thing they came for. Plain answers, clear options, and a real person when you call.`}
+  image={photos.heroPlaceholder.src}
+>
+  <Hero
+    eyebrow={`${site.address.city}, ${site.address.region}`}
+    title="The headline names the customer's situation, not the business"
+    lede="One or two sentences on what changes for them, and why this business is the one to call."
+    photo={photos.heroPlaceholder}
+    secondary={{ label: 'See services', href: '/services/' }}
+  />
+
+  <Section title="What we help with" tone="subtle">
+    <p>One short paragraph that frames the services around the customer's problem.</p>
+    <ul class="cards">
+      {services.map((s) => (
+        <li class="card">
+          <h3><a href={s.href}>{s.title}</a></h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Why people choose us" photo={photos.portraitPlaceholder} photoSide="left">
+    <p>The strongest real difference from the brief, with its proof right beside it.</p>
+    <p>A second difference, also backed by a proof item.</p>
+  </Section>
+
+  <Faq items={faq} />
+
+  <CtaBand title="Ready when you are" text="Say what happens after they click or call." />
+</Base>

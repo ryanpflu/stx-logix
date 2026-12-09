@@ -1,0 +1,39 @@
+---
+// Contact. The form posts nowhere until you connect one: a form service (Formspree, Basin,
+// Web3Forms), the client's booking link, or a Cloudflare Worker. For health or counseling
+// clients, use a HIPAA-compliant form service with a BAA (brand/industry.md).
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import { site, fullAddress } from '../data/site';
+const formAction = ''; // ← set to the form service's endpoint
+---
+<Base title={`Contact | ${site.name}`} description={`Call ${site.phone} or send a message. ${site.name}, ${fullAddress}. ${site.hoursText}.`}>
+  <Hero eyebrow="Contact" title="Get in touch" lede="Say how fast they will hear back, and from whom." action={{ label: `Call ${site.phone}`, href: site.phoneHref }} />
+
+  <Section title="Send a message" tone="subtle">
+    <form class="form" method="post" action={formAction || undefined}>
+      <label>Name <input name="name" autocomplete="name" required /></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel" required /></label>
+      <label>Email <input name="email" type="email" autocomplete="email" /></label>
+      <label>How can we help? <textarea name="message" rows="4"></textarea></label>
+      <button class="btn btn--primary" type="submit">Send message</button>
+      {!formAction && <p class="note">This form isn't connected yet. Please call {site.phone}.</p>}
+    </form>
+  </Section>
+
+  <Section title="Visit us">
+    <address>{fullAddress}</address>
+    <p>{site.hoursText}</p>
+    <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${fullAddress}`)}`}>Get directions</a></p>
+  </Section>
+</Base>
+
+<style>
+  .form { display: grid; gap: var(--space-md); max-width: 32rem; }
+  label { display: grid; gap: var(--space-xs); font-weight: var(--font-weight-semibold); }
+  input, textarea { font: inherit; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface-card); color: var(--color-text-body); min-height: 48px; }
+  button { justify-self: start; }
+  .note { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+  address { font-style: normal; margin-bottom: var(--space-md); }
+</style>

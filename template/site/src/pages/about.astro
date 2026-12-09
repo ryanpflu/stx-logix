@@ -1,0 +1,35 @@
+---
+// About / team. Team photos must be real photos of the real people (images/README.md).
+// Example copy only.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const team = [
+  { name: 'Team member', role: 'Title, credentials and license number from proof.yaml', bio: 'Two or three sentences in plain words: what they do, who they help, one specific detail.' },
+  { name: 'Team member', role: 'Title, credentials and license number from proof.yaml', bio: 'Two or three sentences in plain words: what they do, who they help, one specific detail.' },
+];
+---
+<Base title={`About Us | ${site.name}`} description={`Meet the people behind ${site.name} in ${site.address.city}: who we are, how we work, and the credentials behind the work.`}>
+  <Hero eyebrow="About" title="Who we are, and why we do this work" lede="One or two sentences of the business's real story." />
+
+  <Section title="How we work" tone="subtle">
+    <p>What a customer can count on, written as specific promises from proof.yaml.</p>
+  </Section>
+
+  <Section title="The team">
+    <ul class="cards">
+      {team.map((t) => (
+        <li class="card">
+          <h3>{t.name}</h3>
+          <p class="eyebrow">{t.role}</p>
+          <p>{t.bio}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBand title="Come meet us" />
+</Base>

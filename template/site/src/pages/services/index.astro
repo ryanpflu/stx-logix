@@ -1,0 +1,41 @@
+---
+// Services hub. Example copy only. For each service people search for, add a page at
+// src/pages/services/<service>.astro (copy this file) with its own FAQ, and link it here.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../data/site';
+
+const services = [
+  { title: 'First service', text: 'Who it is for, what it involves, and what the result looks like.' },
+  { title: 'Second service', text: 'Who it is for, what it involves, and what the result looks like.' },
+  { title: 'Third service', text: 'Who it is for, what it involves, and what the result looks like.' },
+  { title: 'Fourth service', text: 'Who it is for, what it involves, and what the result looks like.' },
+];
+
+const faq = [
+  { q: 'How do I know which service I need?', a: 'You do not need to know before you call. Tell us what is going on and we will recommend a starting point.' },
+  { q: 'How much does it cost?', a: 'It depends on what you need. We give you a clear price before any work starts, and there are no surprise fees.' },
+  { q: 'Do you offer evening or weekend times?', a: `Our hours are ${site.hoursText}. Call us if those do not work and we will see what we can do.` },
+];
+---
+<Base title={`Services in ${site.address.city} | ${site.name}`} description={`The services ${site.name} offers in ${site.address.city}: what each one is, who it is for, and how to get started.`}>
+  <Hero eyebrow="Services" title="Everything we help with, in plain words" lede="A sentence that tells the reader they are in the right place." />
+
+  <Section title="Our services">
+    <ul class="cards">
+      {services.map((s) => (
+        <li class="card">
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Faq items={faq} tone="subtle" />
+
+  <CtaBand title="Not sure where to start?" text="Call us and we will point you the right way." />
+</Base>

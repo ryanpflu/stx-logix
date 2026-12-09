@@ -1,0 +1,38 @@
+---
+// One section = one idea, with at most one action (design/VISID.md).
+// tone: 'base' (default) | 'subtle' (alternating quiet sections) | 'tint' (the ONE highlighted section per page)
+import Photo from './Photo.astro';
+import type { Photo as PhotoT } from '../data/photos';
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  tone?: 'base' | 'subtle' | 'tint';
+  photo?: PhotoT;
+  photoSide?: 'left' | 'right';
+}
+const { id, eyebrow, title, tone = 'base', photo, photoSide = 'right' } = Astro.props;
+---
+<section id={id} class={`section tone-${tone}`}>
+  <div class="wrap" class:list={[{ split: photo, 'photo-left': photoSide === 'left' }]}>
+    <div class="copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{title}</h2>
+      <slot />
+    </div>
+    {photo && <div class="media"><Photo photo={photo} /></div>}
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-3xl); }
+  .tone-subtle { background: var(--color-surface-subtle); }
+  .tone-tint { background: var(--color-surface-tint); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; }
+  .photo-left .media { order: -1; }
+  .media :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; gap: var(--space-xl); }
+    .photo-left .media { order: 0; }
+  }
+</style>

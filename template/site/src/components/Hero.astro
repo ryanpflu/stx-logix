@@ -1,0 +1,48 @@
+---
+// A page's first view: eyebrow, the one H1, a short lede, the primary action, and one photo.
+// The first view should say what the business is, who it's for, and what to do (rubric #13).
+import Photo from './Photo.astro';
+import type { Photo as PhotoT } from '../data/photos';
+import { site } from '../data/site';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  photo?: PhotoT;
+  /** Defaults to the site's main call to action. */
+  action?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+}
+const { eyebrow, title, lede, photo, action = site.cta, secondary } = Astro.props;
+---
+<section class="hero">
+  <div class="wrap grid" class:list={[{ 'has-photo': photo }]}>
+    <div class="copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+      <div class="actions">
+        <a class="btn btn--cta" href={action.href}>{action.label}</a>
+        {secondary && <a class="btn btn--outline" href={secondary.href}>{secondary.label}</a>}
+      </div>
+    </div>
+    {photo && (
+      <div class="media">
+        <Photo photo={photo} eager sizes="(max-width: 900px) 100vw, 45vw" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-2xl) var(--space-3xl); }
+  .grid { display: grid; gap: var(--space-xl); align-items: center; }
+  .has-photo { grid-template-columns: 1.1fr 1fr; }
+  .media :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); }
+  @media (max-width: 900px) {
+    .has-photo { grid-template-columns: 1fr; }
+    .media { order: -1; }
+    .media :global(img) { aspect-ratio: 16 / 9; }
+  }
+</style>

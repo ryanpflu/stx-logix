@@ -1,0 +1,40 @@
+---
+import { site, fullAddress } from '../data/site';
+import { nav } from '../data/nav';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap grid">
+    <div>
+      <p class="name">{site.name}</p>
+      <address>
+        {fullAddress}<br />
+        <a href={site.phoneHref}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <p>{site.hoursText}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    {site.notices.map((n) => (
+      <p>{typeof n === 'string' ? n : <a href={n.href}>{n.label}</a>}</p>
+    ))}
+    <p>© {year} {site.legalName}. This website is owned and operated by {site.legalName}.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-surface-inverse); color: var(--color-text-inverse); padding-block: var(--space-2xl) var(--space-xl); margin-top: var(--space-3xl); }
+  .footer a { color: var(--color-text-inverse); }
+  .grid { display: grid; gap: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .name { font-family: var(--font-family-heading); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+  address { font-style: normal; margin-bottom: var(--space-md); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+  .legal { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid color-mix(in srgb, var(--color-text-inverse) 25%, transparent); font-size: var(--font-size-sm); }
+  .legal p { max-width: none; margin-bottom: var(--space-sm); }
+</style>

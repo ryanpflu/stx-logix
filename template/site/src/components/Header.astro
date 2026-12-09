@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+import { nav } from '../data/nav';
+const here = Astro.url.pathname;
+---
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href="/">{site.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={here.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="phone" href={site.phoneHref}>{site.phone}</a>
+  </div>
+</header>
+
+<style>
+  .header { border-bottom: 1px solid var(--color-border-default); background: var(--color-surface-base); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-md); }
+  .brand { font-family: var(--font-family-heading); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--color-text-heading); text-decoration: none; margin-right: auto; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--color-text-body); text-decoration: none; padding-block: var(--space-sm); display: inline-block; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--color-action-primary); text-decoration: underline; }
+  .phone { font-weight: var(--font-weight-semibold); text-decoration: none; }
+  @media (max-width: 640px) {
+    .bar { justify-content: space-between; }
+    nav { order: 3; width: 100%; }
+  }
+</style>

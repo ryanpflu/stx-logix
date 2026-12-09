@@ -1,0 +1,48 @@
+---
+// FAQ for people and answer engines. Emits its own FAQPage schema, matching the visible questions,
+// so pages never add it by hand. Questions are <details> accordions, closed by default; the answers
+// are in the HTML either way, so search engines and AI crawlers read them. Rules (review/rubric.md #11): 3–8 real customer questions;
+// the first sentence of each answer stands alone as the answer. The build fails outside 3–10.
+interface Props {
+  title?: string;
+  items: { q: string; a: string }[];
+  tone?: 'base' | 'subtle';
+}
+const { title = 'Questions people ask', items, tone = 'base' } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+<section class={`faq tone-${tone}`} id="faq">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <div class="list">
+      {items.map(({ q, a }) => (
+        <details data-faq-question>
+          <summary><h3>{q}</h3></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
+
+<style>
+  .faq { padding-block: var(--space-3xl); }
+  .tone-subtle { background: var(--color-surface-subtle); }
+  .list { max-width: 48rem; border-top: 1px solid var(--color-border-default); }
+  details { border-bottom: 1px solid var(--color-border-default); }
+  summary { cursor: pointer; list-style: none; padding-block: var(--space-lg); display: flex; justify-content: space-between; gap: var(--space-md); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: var(--font-size-xl); line-height: 1; color: var(--color-action-primary); }
+  details[open] summary::after { content: '–'; }
+  summary h3 { margin: 0; font-family: var(--font-family-body); font-size: var(--font-size-lg); }
+  details p { padding-bottom: var(--space-lg); }
+</style>

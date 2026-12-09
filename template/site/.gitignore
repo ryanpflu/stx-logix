@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+src/styles/tokens.css
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,7 @@
+# Permanent redirects from old URLs to new pages. Cloudflare reads this file directly.
+# One per line: /old-path /new-path/ 301
+# Free plan limit: 2,000 static + 100 dynamic redirects.
+# When replacing an existing site, map EVERY old URL (from its sitemap or a crawl) to its closest page.
+#
+# /old-about-us.html /about/ 301
+# /services/teeth-whitening /services/whitening/ 301

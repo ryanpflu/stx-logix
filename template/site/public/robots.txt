@@ -1,0 +1,15 @@
+# Search engines and AI search/answer crawlers are allowed.
+# AI *training* crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended) are a client decision:
+# to opt out, uncomment the block below. Also check Cloudflare's dashboard (Security → Bots,
+# and "AI Crawl Control"), which can block bots before this file is ever read.
+
+User-agent: *
+Allow: /
+
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: CCBot
+# User-agent: Google-Extended
+# Disallow: /
+
+Sitemap: https://www.example.com/sitemap-index.xml
