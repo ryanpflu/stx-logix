@@ -1,7 +1,9 @@
-# [Client name] website
+# STX Logix: brand, messaging and website
 
-[One sentence: who the business is, who it serves, where.]
-[One sentence: the main reason a customer picks them over the alternatives.]
+STX Logix is a Corpus Christi AI automation, consulting and marketing agency for South Texas small businesses.
+The owner is also the client: "client" in these files means the STX Logix owner. Everything in `brand/` is a collaborative draft until `brand/brand-brief.md` is marked approved.
+
+The repo started from a generic website starter kit (`docs/starter-kit-process.md`). Treat its templates, skills and site code as unverified: review each piece before relying on it, and record what we keep or change in `brand/decisions.md`. `reference/industries/` holds the kit's notes on some STX Logix *target* verticals; they are background, not STX Logix's own industry rules.
 
 ## Read before you work
 - `brand/brand-brief.md` — the business: positioning, customer, services, differences, voice. Read it before writing anything.
