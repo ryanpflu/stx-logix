@@ -7,6 +7,9 @@ Three tiers: invariants (hard, checkable), judgment (soft, written as contrasts)
 Test: two designers given this file should make the same brand with different layouts.
 -->
 
+## Notes (not decisions)
+- 2026-12-09 · Claude · Contrast check of the current palette: Electric Mint on white is 1.5:1, too faint for text (needs 4.5:1). Mint on Charcoal is 6.2:1 and Charcoal on white is 9.2:1, both fine for text.
+
 ## 1. Invariants
 <!-- Hard rules. Each one checkable by eye in a second or by a script. -->
 - Colors: semantic tokens only (`--color-action-primary`, `--color-surface-base`...). Never a hex value, never a primitive.
