@@ -13,16 +13,40 @@
 #
 # kind: credential | count | promise | award | rating | quote | fact
 
+# Sourced from the owner interview, 2026-12-09. approved_by stays empty until the owner approves
+# each row for public use. The owner's current employer may never be named: those rows are worded anonymously.
+
 - id: P-001
-  kind: credential
-  text: "Licensed [type], [state] license #[number]"
-  source: "[state board lookup URL]"
-  checked: YYYY-MM-DD
-  approved_by: "[client name]"
+  kind: fact
+  text: "15 years in marketing, and the last two years leading AI adoption, systems integration and automation"
+  source: "Owner interview 2026-12-09; owner's resume (Google Doc)"
+  checked: 2026-12-09
+  approved_by: ""
 
 - id: P-002
-  kind: promise
-  text: "[e.g. We return calls the same business day]"
-  source: "Owner, discovery call YYYY-MM-DD"
-  checked: YYYY-MM-DD
-  approved_by: "[client name]"
+  kind: fact
+  text: "Automated a process for a local company that took 9 hours a week; it now takes minutes"
+  source: "Owner interview 2026-12-09 (client name in the owner's private notes; naming them needs the client's OK)"
+  checked: 2026-12-09
+  approved_by: ""
+
+- id: P-003
+  kind: fact
+  text: "Built an event platform to CRM integration in under 2 weeks, after an outside firm quoted about $80,000 and 8 to 10 weeks"
+  source: "Owner interview 2026-12-09 (at the owner's current employer; never name the employer)"
+  checked: 2026-12-09
+  approved_by: ""
+
+- id: P-004
+  kind: fact
+  text: "Has delivered fixed-fee website and systems projects for local businesses and organizations since 2014"
+  source: "Owner's consulting proposals folder in Google Drive, proposals dated 2014 to 2026, checked 2026-12-09"
+  checked: 2026-12-09
+  approved_by: ""
+
+- id: P-005
+  kind: fact
+  text: "Built an AI agent that handled all of a company's copywriting"
+  source: "Owner interview 2026-12-09 (at the owner's employer; never name the employer)"
+  checked: 2026-12-09
+  approved_by: ""
